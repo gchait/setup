@@ -204,6 +204,7 @@ system_setup() {
 
 packages_setup() {
   __packages_setup_common temurin
+  sudo usermod -aG kvm "${USER}"
 }
 
 {
