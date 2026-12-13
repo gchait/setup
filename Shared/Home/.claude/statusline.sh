@@ -14,7 +14,7 @@ $(jq -r '.model.display_name, .effort.level, .workspace.current_dir, .context_wi
 EOF
 
 level() {
-  pct="$1"
+  pct="${1}"
   if [ "${pct}" -ge 80 ]; then
     color=31
   elif [ "${pct}" -ge 50 ]; then
