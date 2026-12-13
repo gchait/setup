@@ -1,18 +1,64 @@
 #!/bin/sh
 
-tab=$(printf '\t')
-IFS="${tab}" read -r model dir ctx << EOF
-$(jq -r '[.model.display_name, .workspace.current_dir, (.context_window.used_percentage // "")] | @tsv')
+us=$(printf '\037')
+IFS="${us}" read -r model effort dir ctx five week << EOF
+$(jq -r '[.model.display_name, .effort.level, .workspace.current_dir, .context_window.used_percentage,
+  .rate_limits.five_hour.used_percentage, .rate_limits.seven_day.used_percentage]
+  | map(. // "" | tostring) | join("\u001f")')
 EOF
 
-branch=$(git --no-optional-locks -C "${dir}" branch --show-current 2> /dev/null)
+level() {
+  pct=$(printf '%.0f' "$1")
+  if [ "${pct}" -ge 80 ]; then
+    color=31
+  elif [ "${pct}" -ge 50 ]; then
+    color=33
+  else
+    color=32
+  fi
+}
+
+head='' oid='' dirty=''
+while IFS= read -r line; do
+  case "${line}" in
+  '# branch.oid '*) oid="${line#'# branch.oid '}" ;;
+  '# branch.head '*) head="${line#'# branch.head '}" ;;
+  '#'*) ;;
+  ?*)
+    dirty='*'
+    break
+    ;;
+  esac
+done << EOF
+$(git --no-optional-locks -C "${dir}" status --porcelain=v2 --branch 2> /dev/null)
+EOF
+[ "${head}" = '(detached)' ] && head=$(printf '%.7s' "${oid}")
+
 case "${dir}" in
 "${HOME}" | "${HOME}"/*) dir="~${dir#"${HOME}"}" ;;
 esac
 
 sep=' \033[90m·\033[0m '
 printf '\033[35m%s\033[0m' "${model}"
+[ -n "${effort}" ] && printf ' \033[90m%s\033[0m' "${effort}"
 printf "${sep}"'\033[34m%s\033[0m' "${dir}"
-[ -n "${branch}" ] && printf "${sep}"'\033[32m%s\033[0m' "${branch}"
-[ -n "${ctx}" ] && printf "${sep}"'\033[33mctx %.0f%%\033[0m' "${ctx}"
+[ -n "${head}" ] && printf "${sep}"'\033[32m%s\033[33m%s\033[0m' "${head}" "${dirty}"
+if [ -n "${ctx}" ]; then
+  level "${ctx}"
+  filled=$(((pct + 10) / 20))
+  [ "${filled}" -gt 5 ] && filled=5
+  bar=''
+  i=0
+  while [ "${i}" -lt 5 ]; do
+    if [ "${i}" -lt "${filled}" ]; then bar="${bar}▰"; else bar="${bar}▱"; fi
+    i=$((i + 1))
+  done
+  printf "${sep}"'\033[%sm%s %s%%\033[0m' "${color}" "${bar}" "${pct}"
+fi
+for limit in "5h ${five}" "7d ${week}"; do
+  value="${limit#* }"
+  [ -n "${value}" ] || continue
+  level "${value}"
+  printf "${sep}"'\033[%sm%s %s%%\033[0m' "${color}" "${limit%% *}" "${pct}"
+done
 printf '\n'
