@@ -1,14 +1,20 @@
 #!/bin/sh
 
-us=$(printf '\037')
-IFS="${us}" read -r model effort dir ctx five week << EOF
-$(jq -r '[.model.display_name, .effort.level, .workspace.current_dir, .context_window.used_percentage,
-  .rate_limits.five_hour.used_percentage, .rate_limits.seven_day.used_percentage]
-  | map(. // "" | tostring) | join("\u001f")')
+{
+  read -r model
+  read -r effort
+  read -r dir
+  read -r ctx
+  read -r five
+  read -r week
+} << EOF
+$(jq -r '.model.display_name, .effort.level, .workspace.current_dir, .context_window.used_percentage,
+  .rate_limits.five_hour.used_percentage, .rate_limits.seven_day.used_percentage
+  | . // "" | if type == "number" then round else . end')
 EOF
 
 level() {
-  pct=$(printf '%.0f' "$1")
+  pct="$1"
   if [ "${pct}" -ge 80 ]; then
     color=31
   elif [ "${pct}" -ge 50 ]; then
@@ -32,7 +38,7 @@ while IFS= read -r line; do
 done << EOF
 $(git --no-optional-locks -C "${dir}" status --porcelain=v2 --branch 2> /dev/null)
 EOF
-[ "${head}" = '(detached)' ] && head=$(printf '%.7s' "${oid}")
+[ "${head}" = '(detached)' ] && head="${oid%"${oid#???????}"}"
 
 case "${dir}" in
 "${HOME}" | "${HOME}"/*) dir="~${dir#"${HOME}"}" ;;
