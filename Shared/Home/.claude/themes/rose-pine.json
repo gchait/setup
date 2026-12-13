@@ -1,0 +1,20 @@
+{
+  "name": "Rosé Pine",
+  "base": "dark-ansi",
+  "overrides": {
+    "promptBorder": "ansi:blackBright",
+    "subtle": "ansi:blackBright",
+    "inactive": "#908caa",
+    "userMessageBackground": "ansi:black",
+    "userMessageBackgroundHover": "#403d52",
+    "memoryBackgroundColor": "ansi:black",
+    "composerSidebarBackground": "ansi:black",
+    "selectionBg": "#2a2837",
+    "diffAdded": "#1e3a40",
+    "diffRemoved": "#3d2232",
+    "diffAddedDimmed": "#1c2a33",
+    "diffRemovedDimmed": "#2a1d29",
+    "diffAddedWord": "#2a5560",
+    "diffRemovedWord": "#5c2a40"
+  }
+}
