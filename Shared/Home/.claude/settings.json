@@ -16,5 +16,9 @@
   "feedbackDrafts": "quiet",
   "spinnerTipsEnabled": false,
   "promptSuggestionEnabled": false,
-  "theme": "custom:rose-pine"
+  "theme": "custom:rose-pine",
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline.sh"
+  }
 }
