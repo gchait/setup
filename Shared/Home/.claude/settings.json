@@ -15,5 +15,6 @@
   "cleanupPeriodDays": 3650,
   "feedbackDrafts": "quiet",
   "spinnerTipsEnabled": false,
-  "promptSuggestionEnabled": false
+  "promptSuggestionEnabled": false,
+  "theme": "custom:rose-pine"
 }
