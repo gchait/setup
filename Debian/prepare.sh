@@ -152,8 +152,8 @@ BOOTSTRAP_APT_PKGS="ca-certificates git gnupg"
 # shellcheck disable=SC2034
 APT_PKGS="
   adwaita-icon-theme asciinema awscli bat bind9-dnsutils build-essential claude-code cmatrix
-  docker-buildx docker-cli docker-compose docker.io exfatprogs eza fd-find ffmpeg figlet gh
-  glab golang-go gron helm htop hugo iproute2 iptables jq just kubectl less libasound2-dev
+  docker-buildx docker-cli docker-compose docker.io exfatprogs eza fd-find ffmpeg figlet gh glab
+  goaccess golang-go gron helm htop hugo iproute2 iptables jq just kubectl less libasound2-dev
   libasound2t64 libatk1.0-0t64 libcups2t64 libgbm1 libgdk-pixbuf-2.0-dev libgtk-3-0t64 libgtk-3-dev
   libimage-exiftool-perl libncurses6 libnss3-dev libpango-1.0-0 libxcomposite1 libxcursor1
   libxdamage1 libxext6 libxi6 libxrandr2 libxss-dev libxss1 libxtst6 lolcat make man-db maven
