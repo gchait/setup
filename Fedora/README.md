@@ -5,10 +5,6 @@
 - Open the Fedora app and complete the installation.
 
 - ```shell
-  sudo visudo
-  ```
-
-- ```shell
   sh <(curl -sL guyc.at/fedora.sh)
   ```
 
