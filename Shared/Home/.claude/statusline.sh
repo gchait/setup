@@ -44,6 +44,30 @@ case "${dir}" in
 "${HOME}" | "${HOME}"/*) dir="~${dir#"${HOME}"}" ;;
 esac
 
+set -f
+IFS=/
+# shellcheck disable=SC2086
+set -- ${dir}
+unset IFS
+set +f
+short="${1}"
+[ "${#}" -gt 0 ] && shift
+i=0
+for seg in "${@}"; do
+  i=$((i + 1))
+  if [ "${i}" -eq "${#}" ]; then
+    short="${short}/${seg}"
+  elif [ $((${#} - i)) -gt 3 ]; then
+    [ "${i}" -eq 1 ] && short="${short}/…"
+  else
+    case "${seg}" in
+    .*) short="${short}/${seg%"${seg#??}"}" ;;
+    *) short="${short}/${seg%"${seg#?}"}" ;;
+    esac
+  fi
+done
+dir="${short:-/}"
+
 sep=' \033[90m·\033[0m '
 printf '\033[35m%s\033[0m' "${model}"
 [ -n "${effort}" ] && printf ' \033[90m%s\033[0m' "${effort}"
