@@ -68,10 +68,10 @@ line.
   that distro's entire declared supported version range (see its
   `README.md`), not just whatever release happens to be on the test
   machine, since package availability can genuinely differ between
-  releases of the same distro. The same caution applies to any vendor repo: verify the
-  actual repo/package content for the release in question, not just that
-  the URL returns 200: a missing path can still resolve to an empty or
-  wrong repo.
+  releases of the same distro. The same caution applies to any vendor
+  repo: verify the actual repo/package content for the release in
+  question, not just that the URL returns 200: a missing path can still
+  resolve to an empty or wrong repo.
 
 ## `__add_apt_repo` has no idempotency guard on purpose
 
