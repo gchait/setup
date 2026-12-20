@@ -20,7 +20,7 @@ export DEBIAN_FRONTEND="noninteractive"
 
 set -eux
 
-# shellcheck disable=SC2086,SC2154
+# shellcheck disable=SC2086
 system_setup() {
   local codename
 

@@ -9,7 +9,6 @@ __get_gh_repo() {
   git -C "${1}" pull || git clone --depth=1 "https://github.com/${2}.git" "${1}"
 }
 
-# shellcheck disable=SC2292,SC2312
 __set_default_shell() {
   local -
   set +x
@@ -19,7 +18,6 @@ __set_default_shell() {
     sudo chsh -s "${zsh_path}" "${USER}"
 }
 
-# shellcheck disable=SC2312
 __install_fonts() {
   local setup_dir="${1}"
   fc-list | grep -q "/${FONT}-" || {
@@ -28,7 +26,6 @@ __install_fonts() {
   }
 }
 
-# shellcheck disable=SC2292
 __setup_git_config() {
   local user_csv="${1}"
   local tpl_path="${2}"
@@ -54,14 +51,12 @@ ALT_JAVA_VER="17"
 KUBECTL_VER="1.34"
 USER_PIP_PKGS="aws-sam-cli black boto3 construct dep-logic docker-squash pandas pdm pdm-bump pyyaml"
 
-# shellcheck disable=SC2154
 __configure_etc() {
   __get_gh_repo "${SETUP_DIR}" gchait/setup
-  sudo cp -r "${SETUP_DIR}/Shared/Etc/"* /etc
-  sudo cp -r "${SETUP_DIR}/${DISTRO_NAME}/Etc/"* /etc
+  sudo cp -R "${SETUP_DIR}/Shared/Etc/"* /etc
+  sudo cp -R "${SETUP_DIR}/${DISTRO_NAME}/Etc/"* /etc
 }
 
-# shellcheck disable=SC2312
 __add_apt_repo() {
   local name="${1}" key_url="${2}" deb_suite="${3}" extra_opts="${4:-}"
   local keyring="/usr/share/keyrings/${name}.gpg"
@@ -71,7 +66,7 @@ __add_apt_repo() {
     sudo tee "/etc/apt/sources.list.d/${name}.list"
 }
 
-# shellcheck disable=SC2001,SC2086,SC2154,SC2312
+# shellcheck disable=SC2001,SC2086
 __packages_setup_common() {
   local java="${1}-${JAVA_VER}-jdk"
   local alt_java="${1}-${ALT_JAVA_VER}-jdk"
@@ -127,7 +122,7 @@ home_setup() {
   __get_gh_repo "${zsh_dir}/p10k" romkatv/powerlevel10k &
   wait
 
-  cp -r "${SETUP_DIR}/Shared/Home/".[!.]* "${HOME}"
+  cp -R "${SETUP_DIR}/Shared/Home/".[!.]* "${HOME}"
   mkdir -p "${HOME}/Projects" "${HOME}/.local/share/fonts"
 
   __install_fonts "${SETUP_DIR}"
@@ -190,7 +185,7 @@ system_setup() {
   __add_dnf_repo docker-ce https://download.docker.com/linux/fedora/docker-ce.repo
 }
 
-# shellcheck disable=SC2086,SC2154
+# shellcheck disable=SC2086
 packages_setup() {
   local java="java-${JAVA_VER}-openjdk-devel"
   local alt_java="java-${ALT_JAVA_VER}-openjdk-devel"

@@ -55,7 +55,7 @@ $WSL_MEMORY = "$([math]::Floor([math]::Ceiling((Get-CimInstance `
 
 Set-StrictMode -Version Latest
 
-function WinGet-Setup
+function Install-WinGetPackage
 {
   foreach (${pkg} in ${WINGET_PKGS})
   {
@@ -66,7 +66,7 @@ function WinGet-Setup
   }
 }
 
-function Scoop-Setup
+function Install-ScoopPackage
 {
   & {
     $env:PATH = "C:\Program Files\7-Zip;${env:PATH}"
@@ -78,14 +78,14 @@ function Scoop-Setup
   }
 }
 
-function VSCode-Setup
+function Initialize-VSCode
 {
   reg import "${HOME}\scoop\apps\vscode\current\install-context.reg" *> ${null}
   reg import "${HOME}\scoop\apps\vscode\current\install-associations.reg" *> ${null}
   code @(${VSCODE_EXTENSIONS} | ForEach-Object { '--install-extension', ${_} }) *> ${null}
 }
 
-function Home-Setup
+function Initialize-Home
 {
   if (Test-Path "${HOME}\setup")
   {
@@ -105,7 +105,7 @@ function Home-Setup
     "${HOME}\setup\Windows\.wslconfig.tpl" -Raw) -replace "{{WSL_MEMORY}}", "${WSL_MEMORY}").TrimEnd()
 }
 
-function Font-Setup
+function Install-Font
 {
   New-Item -ItemType Directory -Force -Path "${FONTS_DIR}" *> ${null}
 
@@ -125,8 +125,8 @@ function Font-Setup
   }
 }
 
-WinGet-Setup
-Scoop-Setup
-VSCode-Setup
-Home-Setup
-Font-Setup
+Install-WinGetPackage
+Install-ScoopPackage
+Initialize-VSCode
+Initialize-Home
+Install-Font
