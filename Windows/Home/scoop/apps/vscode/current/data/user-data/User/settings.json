@@ -40,10 +40,7 @@
   "code-runner.executorMap": {
     "c": "cd $dir && gcc $fileName -Wall -ansi -pedantic -o $fileNameWithoutExt && $dir$fileNameWithoutExt"
   },
-  "shellcheck.customArgs": [
-    "-s",
-    "bash"
-  ],
+  "shellcheck.customArgs": ["-s", "bash"],
   "shellcheck.exclude": [
     "SC1090",
     "SC1091",

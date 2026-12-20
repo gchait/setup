@@ -102,7 +102,7 @@ function Initialize-Home
     -Destination "${HOME}"
 
   Set-Content -Force -Path "${HOME}\.wslconfig" -Value ((Get-Content -Path `
-    "${HOME}\setup\Windows\.wslconfig.tpl" -Raw) -replace "{{WSL_MEMORY}}", "${WSL_MEMORY}").TrimEnd()
+        "${HOME}\setup\Windows\.wslconfig.tpl" -Raw) -replace "{{WSL_MEMORY}}", "${WSL_MEMORY}").TrimEnd()
 }
 
 function Install-Font

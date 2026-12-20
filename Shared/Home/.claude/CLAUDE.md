@@ -62,7 +62,7 @@ Implement only what's settled by the conversation plus verified facts. Someone e
 Decide each case on its own evidence, verify the result. A rule right 9/10 times, applied at scale, ships a defect the successes hide.
 
 - Four real failure shapes: `--ours` on every conflicted file (drops the other side on a mixed file); "restore anything upstream deleted" (restores unwanted batches); `Path.rglob("*.py")` for file enumeration (walks gitignored trees — use `git ls-files`); "this path belongs to someone else, don't touch it" (writes off work per-finding triage would clear).
-- A blanket rule used to *decline* work is the same error as one used to bulk-apply a change — a constraint on what kind of edit is allowed is never a constraint on which files may be edited.
+- A blanket rule used to _decline_ work is the same error as one used to bulk-apply a change — a constraint on what kind of edit is allowed is never a constraint on which files may be edited.
 - Cross-repo changes: script the measurement, not the decision — print what would change, read it, act, re-measure.
 - Merge conflicts resolve per hunk — never `--ours`/`--theirs` on a whole file.
 - A constraint yielding "nothing is possible" — re-read its actual words before reporting that.
@@ -222,7 +222,7 @@ Where work has a tracking issue, its key prefixes the branch name and commit mes
 
 ### Code is a liability — delete it, never rubber-stamp
 
-- Code that can't achieve its purpose under real conditions gets deleted, with its unused helpers/tests, and the real gap stated honestly — not a "best-effort" placeholder. This covers code inside a change already in progress; deleting a whole *file* remains its own separate authorization (see above).
+- Code that can't achieve its purpose under real conditions gets deleted, with its unused helpers/tests, and the real gap stated honestly — not a "best-effort" placeholder. This covers code inside a change already in progress; deleting a whole _file_ remains its own separate authorization (see above).
 - Verify a compensation/retry/fallback path can actually fire against the real state machine and timings before keeping it.
 - "Is it perfect?"/"can this be improved?" invites critique, not agreement — lead with limitations, classify each as fixable now, an inherent tradeoff, or the user's own decision. **Exception: a repeat ask on work already verified** — then the answer is the closing verdict (see Act by default), not another unbounded audit, and design opinions go to a ticket or nowhere.
 - Never rubber-stamp others either — judge others' code, suggestions and approvals on merit before adopting them.
@@ -230,7 +230,7 @@ Where work has a tracking issue, its key prefixes the branch name and commit mes
 ### Comments match the file's existing style — no exceptions
 
 - Match style and density exactly; a file with none gets none, not even a "why" note.
-- Match what comments are *for*, not just whether they exist.
+- Match what comments are _for_, not just whether they exist.
 - No issue-tracker keys in code/build comments — rationale that would otherwise be a forbidden comment goes in the commit message or the design docs instead.
 - When unsure, add nothing.
 
@@ -294,14 +294,14 @@ Published docstrings, generated docs, templates others fork carry no internal to
 
 ### Capture every distinct learning
 
-After a non-trivial bug/flake/convention decision, document the durable fact about the *code* proactively — not a record of how the session went. If a session produced several learnings, capture all of them, one pass each, grounded fresh against the tree. Where each kind of learning belongs (a worked example, an enforceable rule, shared vocabulary) is a per-repo convention — read that repo's docs map rather than assuming one. Before a work stream ends, anything durable that only the session knows goes in repo docs (or the tracking issue, where one exists), solo repos included — private memory is for personal preferences, and machine-specific or private facts stay local (see Safety).
+After a non-trivial bug/flake/convention decision, document the durable fact about the _code_ proactively — not a record of how the session went. If a session produced several learnings, capture all of them, one pass each, grounded fresh against the tree. Where each kind of learning belongs (a worked example, an enforceable rule, shared vocabulary) is a per-repo convention — read that repo's docs map rather than assuming one. Before a work stream ends, anything durable that only the session knows goes in repo docs (or the tracking issue, where one exists), solo repos included — private memory is for personal preferences, and machine-specific or private facts stay local (see Safety).
 
 ## Safety
 
 ### Credential files — never print their contents
 
 - Never `Read`/`cat`/`grep -A/-B/-C` a file likely to hold real secrets (`.env`, gitignored config) — it prints values into the transcript.
-- Inspect a key's *name* with a value-blind method (`grep -o '^[^:]*:'`); existence checks (`ls`) are always safe. If real values are genuinely needed, refuse and hand back.
+- Inspect a key's _name_ with a value-blind method (`grep -o '^[^:]*:'`); existence checks (`ls`) are always safe. If real values are genuinely needed, refuse and hand back.
 - Don't derail into a secret hunt — flag a pre-existing committed credential once, minimally, then return to the task.
 
 ### Machine specifics stay on this machine
