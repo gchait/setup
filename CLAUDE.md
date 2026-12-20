@@ -13,6 +13,10 @@ exist so shellcheck detects the right dialect; the invocation ignores them.
 
 ## shellcheck gotchas
 
+- The scripts are kept clean under `shellcheck -o all`, so a disable for an
+  optional check such as SC2312 or SC2292 is live even when a default run is
+  quiet. Check the generated `prepare.sh` files, and each fragment with an
+  explicit `-s` naming the strictest shell it is joined into.
 - Never put `# shellcheck shell=` inside a fragment file. It overrides
   the dialect for the rest of the whole joined file from that point on,
   not just the fragment, and falsely flags a later bash-dialect fragment's

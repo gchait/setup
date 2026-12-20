@@ -9,6 +9,7 @@ __get_gh_repo() {
   git -C "${1}" pull || git clone --depth=1 "https://github.com/${2}.git" "${1}"
 }
 
+# shellcheck disable=SC2292,SC2312,SC2338
 __set_default_shell() {
   local -
   set +x
@@ -18,6 +19,7 @@ __set_default_shell() {
     sudo chsh -s "${zsh_path}" "${USER}"
 }
 
+# shellcheck disable=SC2312
 __install_fonts() {
   local setup_dir="${1}"
   fc-list | grep -q "/${FONT}-" || {
@@ -26,6 +28,7 @@ __install_fonts() {
   }
 }
 
+# shellcheck disable=SC2292
 __setup_git_config() {
   local user_csv="${1}"
   local tpl_path="${2}"
@@ -45,6 +48,7 @@ __setup_git_config() {
     "${tpl_path}" > "${out_path}"
 }
 
+# shellcheck disable=SC2154
 PKGS=(
   android-tools asciinema asciinema-agg-bin asciiquarium autocake bat bibata-cursor-theme
   bind breeze-plymouth claude-code cmake cmatrix cowsay curlie discord dive docker
@@ -70,6 +74,7 @@ set -eux
 __kw() { kwriteconfig6 --file "${1}" --group "${2}" --key "${3}" "${@:4}"; }
 __kw2() { kwriteconfig6 --file "${1}" --group "${2}" --group "${3}" --key "${4}" "${@:5}"; }
 
+# shellcheck disable=SC2312
 system_setup() {
   local locale="en_IL.UTF-8"
   local locale_status
@@ -96,6 +101,7 @@ system_setup() {
   yay -Syu --noconfirm
 }
 
+# shellcheck disable=SC2312
 packages_setup() {
   local unwanted_pkgs=(
     amdvlk b43-fwcutter dialog dmraid endeavouros-konsole-colors eos-apps-info eos-log-tool
@@ -263,6 +269,7 @@ kde_setup() {
   __kw2 powerdevilrc AC SuspendAndShutdown PowerButtonAction 8
 }
 
+# shellcheck disable=SC2312
 boot_setup() {
   local efi="/efi"
   local loader_conf="${efi}/loader/loader.conf"

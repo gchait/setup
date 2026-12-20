@@ -22,7 +22,7 @@ export DEBIAN_FRONTEND="noninteractive"
 
 set -eux
 
-# shellcheck disable=SC2086
+# shellcheck disable=SC2086,SC2154
 system_setup() {
   local codename
 
@@ -30,7 +30,7 @@ system_setup() {
   sudo apt-get install -yq ${BOOTSTRAP_APT_PKGS} 2> /dev/null
 
   __configure_etc
-  codename=$(grep VERSION_CODENAME /etc/os-release | cut -d= -f2)
+  codename=$(sed -n "s/^VERSION_CODENAME=//p" /etc/os-release)
 
   __add_apt_repo adoptium https://packages.adoptium.net/artifactory/api/gpg/key/public \
     "https://packages.adoptium.net/artifactory/deb ${codename} main"

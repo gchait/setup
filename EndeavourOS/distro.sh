@@ -1,3 +1,4 @@
+# shellcheck disable=SC2154
 PKGS=(
   android-tools asciinema asciinema-agg-bin asciiquarium autocake bat bibata-cursor-theme
   bind breeze-plymouth claude-code cmake cmatrix cowsay curlie discord dive docker
@@ -23,6 +24,7 @@ set -eux
 __kw() { kwriteconfig6 --file "${1}" --group "${2}" --key "${3}" "${@:4}"; }
 __kw2() { kwriteconfig6 --file "${1}" --group "${2}" --group "${3}" --key "${4}" "${@:5}"; }
 
+# shellcheck disable=SC2312
 system_setup() {
   local locale="en_IL.UTF-8"
   local locale_status
@@ -49,6 +51,7 @@ system_setup() {
   yay -Syu --noconfirm
 }
 
+# shellcheck disable=SC2312
 packages_setup() {
   local unwanted_pkgs=(
     amdvlk b43-fwcutter dialog dmraid endeavouros-konsole-colors eos-apps-info eos-log-tool
@@ -216,6 +219,7 @@ kde_setup() {
   __kw2 powerdevilrc AC SuspendAndShutdown PowerButtonAction 8
 }
 
+# shellcheck disable=SC2312
 boot_setup() {
   local efi="/efi"
   local loader_conf="${efi}/loader/loader.conf"

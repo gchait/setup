@@ -4,12 +4,14 @@ ALT_JAVA_VER="17"
 KUBECTL_VER="1.34"
 USER_PIP_PKGS="aws-sam-cli black boto3 construct dep-logic docker-squash pandas pdm pdm-bump pyyaml"
 
+# shellcheck disable=SC2154
 __configure_etc() {
   __get_gh_repo "${SETUP_DIR}" gchait/setup
   sudo cp -R "${SETUP_DIR}/Shared/Etc/"* /etc
   sudo cp -R "${SETUP_DIR}/${DISTRO_NAME}/Etc/"* /etc
 }
 
+# shellcheck disable=SC2312
 __add_apt_repo() {
   local name="${1}" key_url="${2}" deb_suite="${3}" extra_opts="${4:-}"
   local keyring="/usr/share/keyrings/${name}.gpg"
@@ -19,7 +21,7 @@ __add_apt_repo() {
     sudo tee "/etc/apt/sources.list.d/${name}.list"
 }
 
-# shellcheck disable=SC2001,SC2086
+# shellcheck disable=SC2001,SC2086,SC2154,SC2312
 __packages_setup_common() {
   local java="${1}-${JAVA_VER}-jdk"
   local alt_java="${1}-${ALT_JAVA_VER}-jdk"

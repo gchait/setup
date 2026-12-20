@@ -41,7 +41,7 @@ system_setup() {
   __add_dnf_repo docker-ce https://download.docker.com/linux/fedora/docker-ce.repo
 }
 
-# shellcheck disable=SC2086
+# shellcheck disable=SC2086,SC2154
 packages_setup() {
   local java="java-${JAVA_VER}-openjdk-devel"
   local alt_java="java-${ALT_JAVA_VER}-openjdk-devel"
