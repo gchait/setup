@@ -2,8 +2,8 @@ alias c="code"
 alias k="kubectl"
 alias ff="fastfetch -c paleofetch.jsonc"
 
-source "${HOME}/.common.zsh"
 fpath=("${HOME}/.zsh/complete/src" "${fpath[@]}")
+source "${HOME}/.common.zsh"
 
 IS_WSL=$(uname -r | grep -qi wsl && echo 1 || echo 0)
 __scoop_update_expr() { :; }
@@ -80,14 +80,6 @@ ec2() {
 s3g() {
   aws s3 ls "${@:2}" | grep -i -- "${1}"
 }
-
-autoload -Uz compinit && compinit
-zstyle ":completion:*" matcher-list "m:{a-z}={A-Za-z}"
-
-autoload -U up-line-or-beginning-search
-autoload -U down-line-or-beginning-search
-zle -N up-line-or-beginning-search
-zle -N down-line-or-beginning-search
 
 source "${HOME}/.zsh/highlight/zsh-syntax-highlighting.zsh"
 source "${HOME}/.zsh/suggest/zsh-autosuggestions.zsh"
