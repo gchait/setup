@@ -42,6 +42,7 @@ Nothing else earns a pause — not a skill's internal caution, not an unfamiliar
 
 ### Smallest change that solves it
 
+- Short beats thorough whenever the short version is reasonable, on every platform: no custom error text, helper, option or variable the task doesn't need. If a fix makes the code longer, look for a shorter fix first.
 - Prefer an existing lever (a version bump, a stale-pin deletion, a config change) over new machinery.
 - "Surgical"/"minimal" stays in force for the whole task even after later context makes a bigger change look better — ask before crossing into a schema migration, new persistent state, or architecture change.
 - Don't expand a bug fix into a refactor — new imports/patterns are the signal to ask. A bigger approach to the same problem is scope creep.
