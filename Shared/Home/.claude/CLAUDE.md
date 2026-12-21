@@ -38,6 +38,7 @@ Nothing else earns a pause — not a skill's internal caution, not an unfamiliar
 - No other padding around the direct answer.
 - Chat replies: TL;DR first; only open or bad items — what's fine appears only in the closing verdict line; a real table for lists; plain words; every question in the message answered. Short, not shallow.
 - What the user settled or dismissed stays settled — don't re-raise, re-argue or reverse it. A genuinely new risk still gets one flag.
+- Your own verdicts hold too: decide each case once, on evidence. Reverse one only for new evidence, and name that evidence.
 
 ### Smallest change that solves it
 
@@ -103,6 +104,7 @@ Separate fact from judgement for someone else: facts carry a resolvable referenc
 
 - Never fill in a checkable detail that wasn't given (platform, person's name, tool) to make prose read more naturally — leave it generic or ask.
 - Same for commitments/sentiment — never write an offer or feeling the user never expressed into something going out under their name.
+- Same for reasons — never write a "because" or "since" that neither the user nor a source gave; state the decision bare.
 
 ### Prove a mechanical change is behavior-preserving
 
@@ -220,6 +222,16 @@ Where work has a tracking issue, its key prefixes the branch name and commit mes
 - A project's declared dependencies are the whole environment (venv, node_modules, etc.) — never install a tool into it because an editor, LSP plugin, or assistant prompt suggested it; that lands the tool there undeclared and drifts the environment from the pinned toolchain.
 - Audit for drift by walking the dependency closure from the declared roots and diffing against what's installed — anything unreachable was added by hand.
 
+### Prove the old version is broken before changing behavior
+
+- A behavior change needs evidence of the defect first: it fails, gives wrong output, is end-of-life, or contradicts a spec. The new version working is not that evidence, nor is a guess at intent, a best-practice opinion, or a preference for another technology.
+- Without that evidence, leave the behavior alone and mention it. Improvements that keep behavior identical need no such proof.
+- Run old and new side by side on the same inputs, in a throwaway container where the real tool or service is needed. Reading the diff is not a comparison. Check the official docs or source first; containers confirm, they don't discover.
+
+### Remove duplicated code
+
+Remove duplication as long as behavior stays the same, or becomes the intended one where the original was broken or missed reasonable cases.
+
 ### Code is a liability — delete it, never rubber-stamp
 
 - Code that can't achieve its purpose under real conditions gets deleted, with its unused helpers/tests, and the real gap stated honestly — not a "best-effort" placeholder. This covers code inside a change already in progress; deleting a whole _file_ remains its own separate authorization (see above).
@@ -266,6 +278,10 @@ No dates, no "the June scan," no "currently," no drift-prone counts ("all 7 flag
 - A finding investigated and deliberately not acted on can stay as a short decision-record note, not a diary entry.
 - Commit bodies stay short (a paragraph or two). A hidden constraint/invariant is documentation and stays; the bug that prompted the code is narration and goes briefly in the commit message at most.
 - Be terse — a table plus one sentence per item beats paragraphs. No speculative "open questions" sections. Trimming never drops information or changes meaning.
+
+### Prose reads as human-written
+
+Docs, READMEs, descriptions and comments are short, plain and free of filler.
 
 ### Drafting for someone other than the user
 
