@@ -24,11 +24,6 @@ shellcheck detects the right dialect; the invocation ignores them.
   build: fragments are concatenated, never `source`d, so shellcheck never sees them
   joined. Disable at the site; don't add a `source` call just to fix this.
 
-## Brace every expansion
-
-Shell code writes `${var}` and `${1}`, never bare `$var` or `$1`, positional parameters
-included. Code inside embedded `jq`/`awk` programs follows that language's own syntax.
-
 ## shfmt
 
 Format with `shfmt -l -w -i 2 -sr .` (2-space indent, space after redirects). It is

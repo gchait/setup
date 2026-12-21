@@ -420,8 +420,8 @@ burying state in comments.
 
 ### Remove duplicated code
 
-Remove duplication as long as behavior stays the same, or becomes the intended one where
-the original was broken or missed reasonable cases.
+In code you write or change, remove duplication as long as behavior stays the same, or
+becomes the intended one where the original was broken or missed reasonable cases.
 
 ### Code is a liability — delete it, never rubber-stamp
 
@@ -456,12 +456,13 @@ the prose around it can't be a snapshot.
 
 ### Formatting
 
-- Lines wrap at 88 in every language whose formatter has a width, Markdown included.
-- Shell quotes and braces every expansion: `"${var}"`. Bash scripts start with
-  `#!/bin/bash`.
-- JavaScript uses double quotes.
-- Python, Java, TOML and Dockerfiles indent by 4, everything else by 2, Justfiles
-  included.
+A repo's own formatter config and existing style win. Without them:
+
+- Lines wrap at 88, Markdown included.
+- Shell: `"${var}"` and `"${1}"` in arguments, `#!/bin/bash`, `shfmt -i 2 -sr`.
+- JavaScript: double quotes.
+- Indent by 4 in Python, Java, TOML and Dockerfiles, by 2 elsewhere, and with tabs where
+  the language requires them.
 
 ### Naming
 
