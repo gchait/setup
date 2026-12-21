@@ -242,10 +242,10 @@ boot_setup() {
 
   { grep -q "^Theme=${PLYMOUTH_THEME}$" /etc/plymouth/plymouthd.conf 2> /dev/null &&
     sudo grep -q 'title\.text = ""' "${breeze_script}" 2> /dev/null; } || {
-      sudo plymouth-set-default-theme "${PLYMOUTH_THEME}"
-      sudo sed -i 's/global\.title\.text = ".*"/global.title.text = ""/' "${breeze_script}"
-      sudo dracut -q --force
-    }
+    sudo plymouth-set-default-theme "${PLYMOUTH_THEME}"
+    sudo sed -i 's/global\.title\.text = ".*"/global.title.text = ""/' "${breeze_script}"
+    sudo dracut -q --force
+  }
 }
 
 {
