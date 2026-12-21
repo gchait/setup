@@ -23,9 +23,9 @@ claudec() {
 
   (
     lockfile=$(mktemp "${lockdir}/lock.XXXXXX")
-    trap "rm -f ${lockfile}; remaining=\$(ls -A ${lockdir} 2>/dev/null); [ -z \"\$remaining\" ] && ln -sf ${local_cfg} ${HOME}/.claude/settings.json" EXIT
+    trap "rm -f ${lockfile}; remaining=\$(ls -A ${lockdir} 2>/dev/null); [ -z \"\${remaining}\" ] && ln -sf ${local_cfg} ${HOME}/.claude/settings.json" EXIT
     ln -sf "${alt}" "${HOME}/.claude/settings.json"
-    claude "$@"
+    claude "${@}"
   )
 }
 

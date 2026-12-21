@@ -2,7 +2,9 @@ SETUP_DIR="${HOME}/setup"
 ALT_JAVA_VER="17"
 # shellcheck disable=SC2034
 KUBECTL_VER="1.34"
-USER_PIP_PKGS="aws-sam-cli black boto3 construct dep-logic docker-squash pandas pdm pdm-bump pyyaml"
+USER_PIP_PKGS="
+  aws-sam-cli black boto3 construct dep-logic docker-squash pandas pdm pdm-bump pyyaml
+"
 
 # shellcheck disable=SC2154
 __configure_etc() {
