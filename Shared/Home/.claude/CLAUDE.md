@@ -62,10 +62,10 @@ Implement only what's settled by the conversation plus verified facts. Someone e
 
 Decide each case on its own evidence, verify the result. A rule right 9/10 times, applied at scale, ships a defect the successes hide.
 
-- Four real failure shapes: `--ours` on every conflicted file (drops the other side on a mixed file); "restore anything upstream deleted" (restores unwanted batches); `Path.rglob("*.py")` for file enumeration (walks gitignored trees — use `git ls-files`); "this path belongs to someone else, don't touch it" (writes off work per-finding triage would clear).
+- Three real failure shapes: "restore anything upstream deleted" (restores unwanted batches); `Path.rglob("*.py")` for file enumeration (walks gitignored trees — use `git ls-files`); "this path belongs to someone else, don't touch it" (writes off work per-finding triage would clear).
 - A blanket rule used to _decline_ work is the same error as one used to bulk-apply a change — a constraint on what kind of edit is allowed is never a constraint on which files may be edited.
 - Cross-repo changes: script the measurement, not the decision — print what would change, read it, act, re-measure.
-- Merge conflicts resolve per hunk — never `--ours`/`--theirs` on a whole file.
+- Merge conflicts resolve per hunk — never `--ours`/`--theirs` on a whole file, which drops the other side on a mixed one.
 - A constraint yielding "nothing is possible" — re-read its actual words before reporting that.
 
 ### Scope a report
@@ -156,7 +156,7 @@ Instantiate the real dependency and let it raise — `Cls.__new__(Cls)` gives a 
 - A skill whose steps say "commit locally, leave pushing to the caller" states its own workflow default, not the user's preference — push once verified.
 - Keep the MR/PR description accurate as part of the same flow.
 - On a user-owned WIP branch being actively iterated on, commit/push experiments freely — no "I can revert this" caveat, no asking first. The caution is about shared branches and real deliverables.
-- This authorization covers work already in motion, not new work you invented — not a change you noticed rather than were asked to make, nor an MR raised to carry one.
+- This authorization covers work already in motion, not new work you invented (pause signal 3).
 - Unchanged: no force-push, no rewriting published history, no pushing to a protected branch, none of this extends to merging or deploying unless the user said so for that repo.
 
 ### Where work lands
@@ -226,7 +226,7 @@ Where work has a tracking issue, its key prefixes the branch name and commit mes
 
 - A behavior change needs evidence of the defect first: it fails, gives wrong output, is end-of-life, or contradicts a spec. The new version working is not that evidence, nor is a guess at intent, a best-practice opinion, or a preference for another technology.
 - Without that evidence, leave the behavior alone and mention it. Improvements that keep behavior identical need no such proof.
-- Run old and new side by side on the same inputs, in a throwaway container where the real tool or service is needed. Reading the diff is not a comparison. Check the official docs or source first; containers confirm, they don't discover.
+- Run old and new side by side on the same inputs, in a throwaway container where the real tool or service is needed. Reading the diff is not a comparison. A container confirms what the docs or source say; it doesn't replace reading them.
 
 ### Remove duplicated code
 
@@ -346,12 +346,10 @@ Never grant a blanket wildcard on shared roles/policies — scope to identifiers
 
 ### The Bash tool's shell — recurring failures to avoid
 
-Each Bash call is a fresh, minimal-PATH shell.
-
 - Don't quote assignment right-hand sides (`var=$(cmd)`, no word-splitting there) — quote only in argument position or where literal text has spaces.
 - PATH is minimal — project/venv tools (`ruff`, `pytest`, node bins) aren't on it. Invoke by absolute path or activate the venv in the same command.
 - Shell loops intermittently lose PATH, even after an explicit `export PATH=` in the same command — write a `python3` script instead of a shell loop for multi-step fetch/file jobs.
-- Nothing persists between Bash calls (no `cd`/`source`/exported vars) — use absolute paths or chain with `&&`. A creds script the user sourced in their terminal isn't in yours.
+- `source` and exported vars don't persist between Bash calls, but `cd` can — use absolute paths or chain with `&&`. A creds script the user sourced in their terminal isn't in yours.
 - Double quotes collapse backslash pairs before the command runs, so anything carrying literal backslashes arrives with half of them — build it with a command substitution and interpolate that, since an expanded value is never rescanned.
 - One background job gets at most one waiter. Don't open a fresh `until … done` each turn against a job that already notifies — a pile of live shells reads as being stuck; if a status check is needed, `cat` the output file once.
 - Never clean up with a broad `pkill -f "<phrase>"` — the phrase matches the work as readily as the waiters. Kill a specific task by its id.
