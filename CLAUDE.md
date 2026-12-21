@@ -40,6 +40,13 @@ redirects). It is required style; run it after editing any `.sh` file. It
 will rejoin a long single-quoted string split across lines via `'...'\` +
 `'...'` back onto one line, so don't bother with that trick.
 
+## zsh completion
+
+`.common.zsh` runs `compinit`, so a `.zshrc` that extends `fpath` must do it
+before sourcing that file: completions added later silently don't load.
+Inside `.common.zsh`, `compinit` stays after `bindkey -e`, or its key
+bindings land in the vi keymap that an inherited `EDITOR=vim` selects.
+
 ## Package-list wrapping
 
 `shfmt` only fixes indentation and redirect spacing. It does not rewrap the
