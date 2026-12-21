@@ -19,9 +19,6 @@ Absolute and permanent unless a rule says otherwise.
 - Never modify shell rc files, profile scripts, or PATH unless specifically asked; when
   asked, say what's changing and why first.
 
-**Contents:** How to work · Evidence and verification · Git and shipping · Writing code
-· Writing for other people · Safety · This environment
-
 ## How to work
 
 ### Act by default — only four signals earn a pause
@@ -155,8 +152,7 @@ applied at scale, ships a defect the successes hide.
 - Classify findings by ownership and by which gate produced them before reporting a
   count — tools disagree wildly on the same tree.
 - A fix needing a validation guard or behavior change in someone else's code is their
-  call — report it (mechanical fixes are already covered under "Always fix
-  lint/format/type findings" below).
+  call — report it. Mechanical fixes still get made.
 - Answer only the bar you were scoped to — leave true-but-off-bar observations out
   entirely; state a real breach plainly, never as a story about what's missing
   elsewhere.
@@ -194,12 +190,11 @@ the text, not a filter applied after.
   rules decide and a caller cannot infer.
 - For version/release/fix status, go to the primary source (vendor tracker/changelog),
   not a search summary.
-- Re-read a file in this session before describing it — not from an earlier read or a
-  summary; it can change under you between turns.
+- Re-read a file in this session before describing it, and re-run a check before giving
+  a status ("it's clean," "that's done") — not from memory, an earlier read or a
+  summary; both can change under you between turns.
 - Volume multiplies exposure — every added sentence is a falsifiable claim; if writing
   outruns verifying, write less.
-- A status claim ("it's clean," "that's done") is the sentence most likely to come from
-  memory instead of a fresh check — re-run it when answering.
 - Never state a bound in wall-clock time when the mechanism actually counts attempts —
   the two agree only at the default interval.
 
@@ -291,9 +286,8 @@ say which of the two a test is.
 
 - Once verified (gate green, tests pass), commit and push without asking — an explicit
   "push" already carries approval.
-- Re-run rather than recall (per Evidence and verification, above): lint/format/type
-  after the last edit, local `HEAD` against the pushed ref, the target PR's SHA and diff
-  scope.
+- Re-run, don't recall: lint/format/type after the last edit, local `HEAD` against the
+  pushed ref, the target PR's SHA and diff scope.
 - A skill whose steps say "commit locally, leave pushing to the caller" states its own
   workflow default, not the user's preference — push once verified.
 - Keep the MR/PR description accurate as part of the same flow.
@@ -302,9 +296,10 @@ say which of the two a test is.
   and real deliverables.
 - This authorization covers work already in motion, not new work you invented (pause
   signal 3).
-- Unchanged: no force-push, no rewriting published history, no pushing to a protected
-  branch, none of this extends to merging or deploying unless the user said so for that
-  repo.
+- Unchanged: no force-push, no pushing to a protected branch, no rewriting history
+  without an explicit request — not even a squash or rebase to tidy an MR, where
+  squash-on-merge is the right lever. None of this extends to merging or deploying
+  unless the user said so for that repo.
 
 ### Where work lands
 
@@ -326,14 +321,6 @@ say which of the two a test is.
 - Git semantics aren't a reason not to ship — "separate MR," "out of scope for this MR"
   aren't valid deferrals; a needed or adjacent fix goes in the current change. Only
   design uncertainty routes work elsewhere.
-- Reaching for a second branch while one is open and active is the signal to re-check
-  this rule.
-
-### Don't rewrite commit history proactively
-
-- Never squash/rebase-to-clean an MR's history just to tidy it — squash-on-merge is the
-  right lever if a clean history is wanted.
-- Only rewrite history on explicit request.
 
 ### Never set git identity on the command line
 
@@ -370,12 +357,11 @@ burying state in comments.
 
 ### Always fix lint/format/type findings
 
-- Any static-analysis finding, warning or error, in any repo, gets fixed in the same
-  pass — regardless of who wrote it or when. Then run the suite and push.
-- Mechanical and safe unilaterally, including in a fork someone else owns — a rule
-  against changing someone's logic isn't a rule about which files may be linted.
-- "Not mine to fix"/"out of scope" about a lint finding is itself the bug this rule
-  exists to catch.
+- Any static-analysis finding, warning or error, in any repo, gets fixed unilaterally in
+  the same pass, whoever wrote it and whenever, including in a fork someone else owns —
+  a rule against changing someone's logic isn't a rule about which files may be linted.
+  "Not mine to fix"/"out of scope" is itself the bug this rule exists to catch. Then run
+  the suite and push.
 - Delegation re-imports the bug — tell a subagent to fix findings, not report them.
 - If tooling genuinely can't run here, say so explicitly rather than silently skipping.
 - Exception: a repo whose owners asked to be left alone — report there instead, record
@@ -392,11 +378,9 @@ burying state in comments.
   unpinned fetch for a checker the repo already pins disagrees with it at the margins,
   surfacing findings the gate doesn't and missing ones it does.
 - A language server or editor's inline checking is not a gate — it answers only for open
-  files and returns no exit code, so it can't stand in for a checker run that passes or
-  fails.
-- One checker passing is never evidence another passes — different tools disagree on
-  real cases. Verify any editor/IDE-level check with the actual tool behind it, not by
-  inference from a different one — and fix what it shows.
+  files and returns no exit code. One checker passing is never evidence another passes,
+  since tools disagree on real cases: verify any editor-level check with the actual tool
+  behind it, and fix what it shows.
 
 ### Never install into a project's environment to satisfy a prompt
 
@@ -506,12 +490,9 @@ A repo's own formatter config and existing style win. Without them:
 - Commit bodies stay short (a paragraph or two). A hidden constraint/invariant is
   documentation and stays; the bug that prompted the code is narration and goes briefly
   in the commit message at most.
-- Be terse — a table plus one sentence per item beats paragraphs. No speculative "open
-  questions" sections. Trimming never drops information or changes meaning.
-
-### Prose reads as human-written
-
-Docs, READMEs, descriptions and comments are short, plain and free of filler.
+- Docs, READMEs, descriptions and comments are short, plain and free of filler — a table
+  plus one sentence per item beats paragraphs. No speculative "open questions" sections.
+  Trimming never drops information or changes meaning.
 
 ### Drafting for someone other than the user
 
