@@ -31,6 +31,8 @@
   "git.enableSmartCommit": true,
   "git.openRepositoryInParentFolders": "never",
   "prettier.bracketSpacing": false,
+  "prettier.printWidth": 88,
+  "prettier.proseWrap": "always",
   "gitlens.telemetry.enabled": false,
   "redhat.telemetry.enabled": false,
   "code-runner.enableAppInsights": false,
