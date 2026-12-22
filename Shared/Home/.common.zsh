@@ -42,7 +42,9 @@ jwtd() {
     return 2
   fi
 
-  echo "${input}" | jq -Rrce 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | . + "=" * (. | (4 - length % 4) % 4)' |
+  echo "${input}" |
+    jq -Rrce 'split(".")[1] | gsub("-";"+") | gsub("_";"/")
+      | . + "=" * (. | (4 - length % 4) % 4)' |
     openssl base64 -d -A | jq
 }
 
@@ -83,11 +85,16 @@ gbclean() {
   local base b
   git fetch -qp
   base=$(git symbolic-ref -q refs/remotes/origin/HEAD ||
-    git for-each-ref --count=1 --format="%(refname)" refs/remotes/origin/main refs/remotes/origin/master)
+    git for-each-ref --count=1 --format="%(refname)" \
+      refs/remotes/origin/main refs/remotes/origin/master)
   git for-each-ref --format="%(refname) %(upstream:track) %(HEAD)" refs/heads |
     awk '$2 == "[gone]" && $3 != "*" { print $1 }' | while read -r b; do
-    if [ "$(git rev-list --count "${b}" --not --remotes)" = "0" ] || { [ -n "${base}" ] &&
-      git cherry "${base}" "$(git commit-tree "${b}^{tree}" -p "$(git merge-base "${base}" "${b}")" -m _)" | grep -q "^-"; }; then
+    if [ "$(git rev-list --count "${b}" --not --remotes)" = "0" ] ||
+      { [ -n "${base}" ] &&
+        git cherry "${base}" \
+          "$(git commit-tree "${b}^{tree}" \
+            -p "$(git merge-base "${base}" "${b}")" -m _)" |
+          grep -q "^-"; }; then
       git branch -D "${b#refs/heads/}"
     fi
   done
@@ -105,7 +112,8 @@ shf() {
 
 whoisip() {
   local ip="${1:-$(curl -s ifconfig.me)}" host
-  host=$(whois --verbose "${ip}" | awk '/^Using server/ { sub(/\.$/, "", $3); print $3; exit }')
+  host=$(whois --verbose "${ip}" |
+    awk '/^Using server/ { sub(/\.$/, "", $3); print $3; exit }')
   whois -h "${host}" -L "${ip}" | awk -F': *' '
     function ip2int(ip,    a) {
       split(ip, a, ".")

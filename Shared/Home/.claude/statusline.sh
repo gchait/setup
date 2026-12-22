@@ -8,8 +8,9 @@
   read -r five
   read -r week
 } << EOF
-$(jq -r '.model.display_name, .effort.level, .workspace.current_dir, .context_window.used_percentage,
-  .rate_limits.five_hour.used_percentage, .rate_limits.seven_day.used_percentage
+$(jq -r '.model.display_name, .effort.level, .workspace.current_dir,
+  .context_window.used_percentage, .rate_limits.five_hour.used_percentage,
+  .rate_limits.seven_day.used_percentage
   | . // "" | if type == "number" then round else . end')
 EOF
 

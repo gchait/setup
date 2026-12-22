@@ -6,7 +6,11 @@ shared := "Shared/common.sh"
 wsl := "Shared/wsl-common.sh"
 
 build:
-  { printf '%s\n\n' '{{ bash_header }}'; {{ join }} {{ shared }} EndeavourOS/distro.sh; } > EndeavourOS/prepare.sh
-  { printf '%s\n\n' '{{ dash_header }}'; {{ join }} {{ shared }} {{ wsl }} Debian/distro.sh; } > Debian/prepare.sh
-  { printf '%s\n\n' '{{ bash_header }}'; {{ join }} {{ shared }} {{ wsl }} Fedora/distro.sh; } > Fedora/prepare.sh
-  { printf '%s\n\n' '{{ dash_header }}'; {{ join }} {{ shared }} {{ wsl }} Ubuntu/distro.sh; } > Ubuntu/prepare.sh
+  { printf '%s\n\n' '{{ bash_header }}'; {{ join }} {{ shared }} \
+    EndeavourOS/distro.sh; } > EndeavourOS/prepare.sh
+  { printf '%s\n\n' '{{ dash_header }}'; {{ join }} {{ shared }} {{ wsl }} \
+    Debian/distro.sh; } > Debian/prepare.sh
+  { printf '%s\n\n' '{{ bash_header }}'; {{ join }} {{ shared }} {{ wsl }} \
+    Fedora/distro.sh; } > Fedora/prepare.sh
+  { printf '%s\n\n' '{{ dash_header }}'; {{ join }} {{ shared }} {{ wsl }} \
+    Ubuntu/distro.sh; } > Ubuntu/prepare.sh

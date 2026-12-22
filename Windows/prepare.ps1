@@ -82,7 +82,8 @@ function Initialize-VSCode
 {
   reg import "${HOME}\scoop\apps\vscode\current\install-context.reg" *> ${null}
   reg import "${HOME}\scoop\apps\vscode\current\install-associations.reg" *> ${null}
-  code @(${VSCODE_EXTENSIONS} | ForEach-Object { '--install-extension', ${_} }) *> ${null}
+  code @(${VSCODE_EXTENSIONS} |
+      ForEach-Object { '--install-extension', ${_} }) *> ${null}
 }
 
 function Initialize-Home
@@ -102,7 +103,8 @@ function Initialize-Home
     -Destination "${HOME}"
 
   Set-Content -Force -Path "${HOME}\.wslconfig" -Value ((Get-Content -Path `
-        "${HOME}\setup\Windows\.wslconfig.tpl" -Raw) -replace "{{WSL_MEMORY}}", "${WSL_MEMORY}").TrimEnd()
+        "${HOME}\setup\Windows\.wslconfig.tpl" -Raw) `
+      -replace "{{WSL_MEMORY}}", "${WSL_MEMORY}").TrimEnd()
 }
 
 function Install-Font
@@ -119,7 +121,9 @@ function Install-Font
     {
       Set-ItemProperty -Force `
         -Path "HKCU:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts" `
-        -Name "$( [System.IO.Path]::GetFileNameWithoutExtension($_.Name) -replace '-', ' ' ) (TrueType)" `
+        -Name "$(
+          [System.IO.Path]::GetFileNameWithoutExtension($_.Name) -replace '-', ' '
+        ) (TrueType)" `
         -Value "${FONTS_DIR}\$( $_.Name )"
     }
   }

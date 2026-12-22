@@ -37,7 +37,8 @@ system_setup() {
   __add_apt_repo helm https://packages.buildkite.com/helm-linux/helm-debian/gpgkey \
     "https://packages.buildkite.com/helm-linux/helm-debian/any/ any main"
 
-  __add_apt_repo kubernetes "https://pkgs.k8s.io/core:/stable:/v${KUBECTL_VER}/deb/Release.key" \
+  __add_apt_repo kubernetes \
+    "https://pkgs.k8s.io/core:/stable:/v${KUBECTL_VER}/deb/Release.key" \
     "https://pkgs.k8s.io/core:/stable:/v${KUBECTL_VER}/deb/ /"
 
   __add_apt_repo claude-code https://downloads.claude.ai/keys/claude-code.asc \

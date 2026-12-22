@@ -73,7 +73,9 @@ OLLAMA_NUM_CTX="32768"
 set -eux
 
 __kw() { kwriteconfig6 --file "${1}" --group "${2}" --key "${3}" "${@:4}"; }
-__kw2() { kwriteconfig6 --file "${1}" --group "${2}" --group "${3}" --key "${4}" "${@:5}"; }
+__kw2() {
+  kwriteconfig6 --file "${1}" --group "${2}" --group "${3}" --key "${4}" "${@:5}"
+}
 
 # shellcheck disable=SC2312
 system_setup() {
@@ -84,7 +86,8 @@ system_setup() {
   sudo cp -R "${SETUP_DIR}/${DISTRO_NAME}/Etc/"* /etc
 
   locale -a | grep -q "${locale%.*}" || {
-    sudo sed -i "s/^#\(${locale%.*} UTF-8\)/\1/;s/^#\(en_US\.UTF-8 UTF-8\)/\1/" /etc/locale.gen
+    sudo sed -i "s/^#\(${locale%.*} UTF-8\)/\1/;s/^#\(en_US\.UTF-8 UTF-8\)/\1/" \
+      /etc/locale.gen
     sudo locale-gen
   }
 
@@ -93,7 +96,8 @@ system_setup() {
   grep -q "LANG=${locale}" <<< "${locale_status}" || sudo localectl set-locale \
     LANG="${locale}" LC_ADDRESS="${locale}" LC_IDENTIFICATION="${locale}" \
     LC_MEASUREMENT="${locale}" LC_MONETARY="${locale}" LC_NAME="${locale}" \
-    LC_NUMERIC="${locale}" LC_PAPER="${locale}" LC_TELEPHONE="${locale}" LC_TIME="${locale}"
+    LC_NUMERIC="${locale}" LC_PAPER="${locale}" LC_TELEPHONE="${locale}" \
+    LC_TIME="${locale}"
 
   grep -q "VC Keymap: il" <<< "${locale_status}" || sudo localectl set-keymap il
   grep -q "X11 Layout: ${KEYBOARD_LAYOUT}" <<< "${locale_status}" ||
@@ -118,13 +122,20 @@ packages_setup() {
     yay -Rns --noconfirm "${installed_unwanted[@]}" 2> /dev/null || true
 
   readarray -t orphans < <(yay -Qdtq 2> /dev/null)
-  [[ "${#orphans[@]}" -eq 0 ]] || yay -Rns --noconfirm "${orphans[@]}" 2> /dev/null || true
+  [[ "${#orphans[@]}" -eq 0 ]] ||
+    yay -Rns --noconfirm "${orphans[@]}" 2> /dev/null || true
 
   yay -S --needed --noconfirm "${PKGS[@]}" 2> /dev/null
 
-  # shellcheck disable=SC2016
-  printf '#!/bin/bash\nwhile :; do POK=$(krabby random 1,3 --no-title --no-regional --no-gmax); read -r W H < <(awk "length>m{m=length} END{print m, NR}" <<< "${POK}") && (( W < 1000 && H < 15 )) && break; done; echo "${POK}"\n' |
-    sudo install -m 0755 /dev/stdin /usr/local/bin/poke
+  sudo install -m 0755 /dev/stdin /usr/local/bin/poke << 'EOF'
+#!/bin/bash
+while :; do
+  POK=$(krabby random 1,3 --no-title --no-regional --no-gmax)
+  read -r W H < <(awk "length>m{m=length} END{print m, NR}" <<< "${POK}") &&
+    (( W < 1000 && H < 15 )) && break
+done
+echo "${POK}"
+EOF
 }
 
 home_setup() {
@@ -137,11 +148,14 @@ home_setup() {
   cp "${shared_home}/.common.zsh" "${HOME}"
   cp -R "${SETUP_DIR}/${DISTRO_NAME}/Home/".[!.]* "${HOME}"
 
-  mkdir -p "${HOME}/.claude" "${HOME}/.local/share/fonts" "${HOME}/Drive" "${service_menus}"
+  mkdir -p "${HOME}/.claude" "${HOME}/.local/share/fonts" "${HOME}/Drive" \
+    "${service_menus}"
   gsettings set org.gnome.desktop.interface gtk-enable-primary-paste true
 
-  [[ -f "${kate_tool}" ]] && sed -i 's/^executable=konsole$/executable=ghostty/' "${kate_tool}"
-  printf '[Desktop Entry]\nHidden=true\n' > "${service_menus}/com.mitchellh.ghostty.desktop"
+  [[ -f "${kate_tool}" ]] &&
+    sed -i 's/^executable=konsole$/executable=ghostty/' "${kate_tool}"
+  printf '[Desktop Entry]\nHidden=true\n' \
+    > "${service_menus}/com.mitchellh.ghostty.desktop"
 
   jq -n --arg m "${OLLAMA_AGENT_NAME}" --arg c "${OLLAMA_NUM_CTX}" '{
     "model": $m,
@@ -161,8 +175,9 @@ home_setup() {
     "permissions": {
       "deny": [
         "CronCreate", "CronDelete", "CronList", "NotebookEdit", "NotebookRead",
-        "PowerShell", "PushNotification", "RemoteTrigger", "ScheduleWakeup", "SendMessage",
-        "ShareOnboardingGuide", "TeamCreate", "TeamDelete", "WebFetch", "WebSearch"
+        "PowerShell", "PushNotification", "RemoteTrigger", "ScheduleWakeup",
+        "SendMessage", "ShareOnboardingGuide", "TeamCreate", "TeamDelete", "WebFetch",
+        "WebSearch"
       ]
     }
   }' > "${HOME}/.claude/settings.json.local"
@@ -200,7 +215,8 @@ services_setup() {
 
   ollama show "${OLLAMA_AGENT_NAME}" 2> /dev/null || {
     ollama pull "${OLLAMA_BASE_MODEL}"
-    printf 'FROM %s\nPARAMETER num_ctx %d\n' "${OLLAMA_BASE_MODEL}" "${OLLAMA_NUM_CTX}" |
+    printf 'FROM %s\nPARAMETER num_ctx %d\n' \
+      "${OLLAMA_BASE_MODEL}" "${OLLAMA_NUM_CTX}" |
       ollama create "${OLLAMA_AGENT_NAME}" -f /dev/stdin
   }
 
@@ -274,7 +290,8 @@ kde_setup() {
 boot_setup() {
   local efi="/efi"
   local loader_conf="${efi}/loader/loader.conf"
-  local quiet_params="quiet loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0 splash"
+  local quiet_params="quiet loglevel=3 rd.udev.log_level=3"
+  quiet_params+=" vt.global_cursor_default=0 splash"
   local breeze_script="/usr/share/plymouth/themes/breeze/breeze.script"
 
   sudo test -f "${loader_conf}" && {
@@ -285,7 +302,8 @@ boot_setup() {
 
   sudo sed -i "1{/quiet/!s/$/ ${quiet_params}/}" /etc/kernel/cmdline
 
-  sudo find "${efi}/loader/entries" -maxdepth 1 -name "*.conf" ! -name "*-fallback.conf" 2> /dev/null |
+  sudo find "${efi}/loader/entries" -maxdepth 1 -name "*.conf" \
+    ! -name "*-fallback.conf" 2> /dev/null |
     while read -r entry; do
       sudo sed -i "/quiet/!{/^options /s/$/ ${quiet_params}/}" "${entry}"
     done
@@ -293,7 +311,8 @@ boot_setup() {
   { grep -q "^Theme=${PLYMOUTH_THEME}$" /etc/plymouth/plymouthd.conf 2> /dev/null &&
     sudo grep -q 'title\.text = ""' "${breeze_script}" 2> /dev/null; } || {
     sudo plymouth-set-default-theme "${PLYMOUTH_THEME}"
-    sudo sed -i 's/global\.title\.text = ".*"/global.title.text = ""/' "${breeze_script}"
+    sudo sed -i 's/global\.title\.text = ".*"/global.title.text = ""/' \
+      "${breeze_script}"
     sudo dracut -q --force
   }
 }

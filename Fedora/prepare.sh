@@ -84,11 +84,15 @@ __packages_setup_common() {
   qemu_pkg=$(apt-cache policy qemu-user-static | grep -q "Candidate: [^(]" &&
     echo qemu-user-static || echo qemu-user-binfmt)
 
-  sudo -E apt-get install -yq "${java}" "${alt_java}" "${qemu_pkg}" ${APT_PKGS} 2> /dev/null
+  sudo -E apt-get install -yq "${java}" "${alt_java}" "${qemu_pkg}" ${APT_PKGS} \
+    2> /dev/null
 
-  __install_from_url yq "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}"
-  __install_from_url cw "https://github.com/lucagrulla/cw/releases/latest/download/cw_${ARCH}.deb"
-  __install_from_url k3d "https://github.com/k3d-io/k3d/releases/latest/download/k3d-linux-${ARCH}"
+  __install_from_url yq \
+    "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${ARCH}"
+  __install_from_url cw \
+    "https://github.com/lucagrulla/cw/releases/latest/download/cw_${ARCH}.deb"
+  __install_from_url k3d \
+    "https://github.com/k3d-io/k3d/releases/latest/download/k3d-linux-${ARCH}"
 
   __install_from_url argocd \
     "https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-${ARCH}"
@@ -103,7 +107,8 @@ __packages_setup_common() {
   sudo ln -sf /usr/bin/fdfind /usr/local/bin/fd
   sudo apt-get autoremove -yq 2> /dev/null
 
-  pip install -U --user --break-system-packages --no-warn-script-location --use-pep517 ${USER_PIP_PKGS}
+  pip install -U --user --break-system-packages --no-warn-script-location --use-pep517 \
+    ${USER_PIP_PKGS}
   __set_default_shell
 }
 
@@ -149,7 +154,9 @@ docker_setup() {
   }
 }
 
-BOOTSTRAP_DNF_PKGS=(adoptium-temurin-java-repository dnf-plugins-core dnf-utils git python3-dnf)
+BOOTSTRAP_DNF_PKGS=(
+  adoptium-temurin-java-repository dnf-plugins-core dnf-utils git python3-dnf
+)
 
 DNF_PKGS=(
   ShellCheck adwaita-cursor-theme alsa-lib alsa-lib-devel asciinema asciiquarium

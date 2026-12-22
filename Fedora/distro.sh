@@ -1,4 +1,6 @@
-BOOTSTRAP_DNF_PKGS=(adoptium-temurin-java-repository dnf-plugins-core dnf-utils git python3-dnf)
+BOOTSTRAP_DNF_PKGS=(
+  adoptium-temurin-java-repository dnf-plugins-core dnf-utils git python3-dnf
+)
 
 DNF_PKGS=(
   ShellCheck adwaita-cursor-theme alsa-lib alsa-lib-devel asciinema asciiquarium
