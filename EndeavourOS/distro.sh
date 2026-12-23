@@ -1,12 +1,13 @@
 # shellcheck disable=SC2154
 PKGS=(
   android-tools asciinema asciinema-agg-bin asciiquarium autocake bat
-  bibata-cursor-theme bind breeze-plymouth claude-code cmake cmatrix cowsay curlie
-  discord dive docker docker-compose eza fastfetch ffmpeg figlet ghostty github-cli
-  go-yq goaccess gron htop hugo intellij-idea-community-edition "jdk${JAVA_VER}-openjdk"
-  jq just kora-icon-theme krabby-bin lolcat meson moreutils ninja ollama
-  ollama-rocm openbsd-netcat pastel perl-image-exiftool plymouth plymouth-kcm python-pdm
-  python-pip rclone rsync sbctl shellcheck shfmt steam strace tcpdump telegram-desktop
+  bibata-cursor-theme bind breeze-plymouth claude-code cmake cmatrix
+  cowsay curlie discord dive docker docker-compose eos-breeze-sddm eza
+  fastfetch ffmpeg figlet ghostty github-cli go-yq goaccess gron htop hugo
+  intellij-idea-community-edition "jdk${JAVA_VER}-openjdk" jq just kora-icon-theme
+  krabby-bin lolcat meson moreutils ninja ollama ollama-rocm openbsd-netcat
+  pastel perl-image-exiftool plymouth plymouth-kcm python-pdm python-pip
+  rclone rsync sbctl shellcheck shfmt steam strace tcpdump telegram-desktop
   tmux tokei tree ttf-fira-code ttf-jetbrains-mono ttf-tahoma whois wireshark-cli
   wl-clipboard zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting
 )
@@ -16,7 +17,7 @@ DISTRO_NAME="EndeavourOS"
 PLYMOUTH_THEME="breeze"
 KEYBOARD_LAYOUT="us,il"
 
-OLLAMA_BASE_MODEL="qwen3-coder:30b"
+OLLAMA_BASE_MODEL="qwen3.6:27b-coding"
 OLLAMA_AGENT_NAME="qwen-agent"
 OLLAMA_NUM_CTX="32768"
 
@@ -52,15 +53,13 @@ system_setup() {
   grep -q "VC Keymap: il" <<< "${locale_status}" || sudo localectl set-keymap il
   grep -q "X11 Layout: ${KEYBOARD_LAYOUT}" <<< "${locale_status}" ||
     sudo localectl set-x11-keymap "${KEYBOARD_LAYOUT}" "" "" grp:alt_shift_toggle
-
-  yay -Syu --noconfirm
 }
 
 # shellcheck disable=SC2312
 packages_setup() {
   local unwanted_pkgs=(
     amdvlk b43-fwcutter dialog dmraid endeavouros-konsole-colors eos-apps-info
-    eos-log-tool eos-quickstart glances haveged iwd kdeconnect kgamma konsole
+    eos-log-tool eos-quickstart glances haveged iwd kdeconnect kgamma konsole kwin-x11
     lib32-amdvlk libdvdcss lsscsi nano nano-syntax-highlighting networkmanager-openvpn
     nilfs-utils ntp partitionmanager pkgfile plasma-x11-session print-manager sysfsutils
     usb_modeswitch welcome xf86-video-ati xl2tpd xorg-xinit xorg-xinput xorg-xkill xterm
@@ -75,7 +74,7 @@ packages_setup() {
   [[ "${#orphans[@]}" -eq 0 ]] ||
     yay -Rns --noconfirm "${orphans[@]}" 2> /dev/null || true
 
-  yay -S --needed --noconfirm "${PKGS[@]}" 2> /dev/null
+  yay -Syu --needed --noconfirm "${PKGS[@]}" 2> /dev/null
 
   sudo install -m 0755 /dev/stdin /usr/local/bin/poke << 'EOF'
 #!/bin/bash
@@ -149,7 +148,7 @@ services_setup() {
   sudo systemctl enable autocake lm_sensors
 
   docker ps 2> /dev/null || {
-    sudo systemctl enable --now docker
+    sudo systemctl enable docker
     sudo usermod -aG docker "${USER}"
   }
 
@@ -263,7 +262,7 @@ boot_setup() {
     sudo plymouth-set-default-theme "${PLYMOUTH_THEME}"
     sudo sed -i 's/global\.title\.text = ".*"/global.title.text = ""/' \
       "${breeze_script}"
-    sudo dracut -q --force
+    sudo reinstall-kernels
   }
 }
 
