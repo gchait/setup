@@ -196,6 +196,7 @@ services_setup() {
   local sddm_themes="/usr/share/sddm/themes"
   sudo usermod -aG render,video "${USER}"
   sudo systemctl enable autocake lm_sensors
+  sudo systemctl enable --force sddm
 
   docker ps 2> /dev/null || {
     sudo systemctl enable docker
