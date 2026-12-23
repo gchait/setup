@@ -86,3 +86,11 @@ don't settle for reasoning about an isolated snippet. Extract the actual functio
 mock the package manager and `sudo` as shell functions, and run it for real in a base
 container matching that distro's package family, for both the empty- and
 non-empty-result cases where relevant.
+
+## EndeavourOS runs on a kernel the script replaces
+
+On a fresh install the script's system upgrade swaps out the running kernel and deletes
+its modules, so nothing after it can load a module or target the running kernel. Enable
+module-dependent services for the next boot instead of starting them, and rebuild
+initrds with `reinstall-kernels`, which covers every installed kernel and writes the
+images systemd-boot actually loads.
