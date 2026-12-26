@@ -91,7 +91,7 @@ function Initialize-Home
   if (Test-Path "${HOME}\setup")
   {
     git -C "${HOME}\setup" reset --hard
-    git -C "${HOME}\setup" pull
+    git -C "${HOME}\setup" pull --rebase
   }
   else
   {
