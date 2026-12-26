@@ -94,3 +94,17 @@ its modules, so nothing after it can load a module or target the running kernel.
 module-dependent services for the next boot instead of starting them, and rebuild
 initrds with `reinstall-kernels`, which covers every installed kernel and writes the
 images systemd-boot actually loads.
+
+## VS Code formatters
+
+Prettier is the default formatter. A language gets its own `editor.defaultFormatter`
+only when an installed extension really formats it and leaves the existing files
+unchanged, because format-on-save rewrites every file it opens.
+
+- Java has none on purpose. Prettier's bundled build has no Java parser, and Red Hat's
+  Eclipse formatter can't produce Google style (Google no longer publishes an Eclipse
+  profile for it). Java is formatted with the `google-java-format --aosp` CLI.
+- `prettier.configPath` replaces every repo's own Prettier config, so it can't carry a
+  plugin for all projects.
+- Even Better TOML indents arrays by the editor tab size, and Container Tools indents
+  Dockerfile continuation lines by exactly one level.
