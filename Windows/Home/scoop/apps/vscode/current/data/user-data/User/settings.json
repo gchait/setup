@@ -68,6 +68,12 @@
   "[jinja-html]": {
     "editor.defaultFormatter": "vscode.html-language-features"
   },
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-containers"
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
   "html.format.endWithNewline": true,
   "python.venvPath": "~/.venvs",
   "files.associations": {
