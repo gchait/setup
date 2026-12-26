@@ -89,6 +89,16 @@
     "https://spec.openapis.org/": true,
     "https://json-schema.org/": true,
     "https://developer.microsoft.com/json-schemas/": true,
-    "https://aka.ms/terminal-profiles-schema": true
-  }
+    "https://aka.ms/terminal-profiles-schema": true,
+    "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json": true,
+    "https://ui.shadcn.com/schema.json": true
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["/.markdownlint-cli2.jsonc"],
+      "schema": {
+        "allowTrailingCommas": true
+      }
+    }
+  ]
 }
