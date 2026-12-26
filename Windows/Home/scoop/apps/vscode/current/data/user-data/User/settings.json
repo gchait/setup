@@ -43,14 +43,7 @@
     "c": "cd $dir && gcc $fileName -Wall -ansi -pedantic -o $fileNameWithoutExt && $dir$fileNameWithoutExt"
   },
   "shellcheck.customArgs": ["-s", "bash"],
-  "shellcheck.exclude": [
-    "SC1090",
-    "SC1091",
-    "SC2011",
-    "SC2038",
-    "SC2155",
-    "SC2164"
-  ],
+  "shellcheck.exclude": ["SC1090", "SC1091", "SC2011", "SC2038", "SC2155", "SC2164"],
   "yaml.customTags": [
     "!ENV scalar",
     "!ENV sequence",
@@ -78,7 +71,8 @@
   "html.format.endWithNewline": true,
   "python.venvPath": "~/.venvs",
   "files.associations": {
-    "**/konsole/*.profile": "ini"
+    "**/konsole/*.profile": "ini",
+    "**/LICENSE": "plaintext"
   },
   "json.schemaDownload.trustedDomains": {
     "https://schemastore.azurewebsites.net/": true,

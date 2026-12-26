@@ -1,6 +1,10 @@
 ---
 name: atlassian
-description: Gotchas the Atlassian MCP tool descriptions don't state — searchConfluence can't verify a fresh write, a file-reference placeholder in a Confluence body is saved literally, and Jira wiki markup is stored as literal text. Read before writing Confluence or Jira content, or verifying a write with getConfluenceContent.
+description:
+  Gotchas the Atlassian MCP tool descriptions don't state — searchConfluence can't
+  verify a fresh write, a file-reference placeholder in a Confluence body is saved
+  literally, and Jira wiki markup is stored as literal text. Read before writing
+  Confluence or Jira content, or verifying a write with getConfluenceContent.
 ---
 
 # Atlassian MCP gotchas
