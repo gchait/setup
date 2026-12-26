@@ -11,7 +11,7 @@
 $(jq -r '.model.display_name, .effort.level, .workspace.current_dir,
   .context_window.used_percentage, .rate_limits.five_hour.used_percentage,
   .rate_limits.seven_day.used_percentage
-  | . // "" | if type == "number" then round else . end')
+  | . // "" | if type == "number" then round else . end' || true)
 EOF
 
 level() {
@@ -35,14 +35,16 @@ while IFS= read -r line; do
     dirty='*'
     break
     ;;
+  *) ;;
   esac
 done << EOF
-$(git --no-optional-locks -C "${dir}" status --porcelain=v2 --branch 2> /dev/null)
+$(git --no-optional-locks -C "${dir}" status --porcelain=v2 --branch 2> /dev/null || true)
 EOF
 [ "${head}" = '(detached)' ] && head="${oid%"${oid#???????}"}"
 
 case "${dir}" in
 "${HOME}" | "${HOME}"/*) dir="~${dir#"${HOME}"}" ;;
+*) ;;
 esac
 
 set -f
