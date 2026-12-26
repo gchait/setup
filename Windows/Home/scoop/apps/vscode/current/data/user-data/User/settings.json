@@ -75,7 +75,6 @@
     "editor.defaultFormatter": "tamasfe.even-better-toml"
   },
   "html.format.endWithNewline": true,
-  "python.venvPath": "~/.venvs",
   "files.associations": {
     "**/konsole/*.profile": "ini",
     "**/LICENSE": "plaintext"
