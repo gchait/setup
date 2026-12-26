@@ -74,5 +74,21 @@
   },
   "[jinja-html]": {
     "editor.defaultFormatter": "vscode.html-language-features"
+  },
+  "html.format.endWithNewline": true,
+  "python.venvPath": "~/.venvs",
+  "files.associations": {
+    "**/konsole/*.profile": "ini"
+  },
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://spec.openapis.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://aka.ms/terminal-profiles-schema": true
   }
 }
