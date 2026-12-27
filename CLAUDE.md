@@ -95,6 +95,12 @@ module-dependent services for the next boot instead of starting them, and rebuil
 initrds with `reinstall-kernels`, which covers every installed kernel and writes the
 images systemd-boot actually loads.
 
+## Local agent context window
+
+Claude Code raises a `CLAUDE_CODE_AUTO_COMPACT_WINDOW` below 100k to 100k, so the
+EndeavourOS Ollama agent caps its context with `CLAUDE_CODE_MAX_CONTEXT_TOKENS`, which
+also sets the window of a model ID Claude Code doesn't recognize.
+
 ## Config file key order
 
 Where an app doesn't care about key order, keys within a group (a namespace, a JSON
