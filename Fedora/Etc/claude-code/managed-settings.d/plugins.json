@@ -18,5 +18,8 @@
       },
       "autoUpdate": true
     }
+  },
+  "pluginConfigs": {
+    "ponytail@ponytail": { "options": { "ledger": false } }
   }
 }
