@@ -95,10 +95,11 @@ module-dependent services for the next boot instead of starting them, and rebuil
 initrds with `reinstall-kernels`, which covers every installed kernel and writes the
 images systemd-boot actually loads.
 
-## VS Code settings order
+## Settings file key order
 
-`settings.json` groups keys by namespace, with the `[language]` override blocks last.
-Within a group, keys go false, true, numbers ascending, strings, arrays, then objects.
+The VS Code and Windows Terminal `settings.json` files keep `$` schema keys first. VS
+Code groups keys by namespace, with the `[language]` override blocks last. Within a
+group, keys go false, true, numbers ascending, strings, arrays, then objects.
 
 ## VS Code formatters
 

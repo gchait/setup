@@ -11,45 +11,6 @@
   "newTabPosition": "afterCurrentTab",
   "defaultProfile": "{9c6e5557-c8cb-4cdf-9c09-7e3c1c17649b}",
   "theme": "Rosé Pine",
-  "profiles": {
-    "defaults": {
-      "useAcrylic": false,
-      "opacity": 100,
-      "bellStyle": "none",
-      "closeOnExit": "always",
-      "cursorShape": "filledBox",
-      "colorScheme": "Rosé Pine",
-      "font": {
-        "face": "JuliaMono Nerd Font Mono"
-      }
-    },
-    "list": [
-      {
-        "hidden": false,
-        "commandline": "C:\\Windows\\System32\\wsl.exe",
-        "guid": "{9c6e5557-c8cb-4cdf-9c09-7e3c1c17649b}",
-        "icon": "🐧",
-        "name": "Linux",
-        "startingDirectory": "~"
-      },
-      {
-        "hidden": true,
-        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
-        "name": "Windows PowerShell"
-      },
-      {
-        "hidden": true,
-        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
-        "name": "Command Prompt"
-      },
-      {
-        "hidden": true,
-        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
-        "name": "Azure Cloud Shell",
-        "source": "Windows.Terminal.Azure"
-      }
-    ]
-  },
   "schemes": [
     {
       "name": "Rosé Pine",
@@ -91,5 +52,44 @@
         "applicationTheme": "dark"
       }
     }
-  ]
+  ],
+  "profiles": {
+    "defaults": {
+      "useAcrylic": false,
+      "opacity": 100,
+      "bellStyle": "none",
+      "closeOnExit": "always",
+      "cursorShape": "filledBox",
+      "colorScheme": "Rosé Pine",
+      "font": {
+        "face": "JuliaMono Nerd Font Mono"
+      }
+    },
+    "list": [
+      {
+        "hidden": false,
+        "commandline": "C:\\Windows\\System32\\wsl.exe",
+        "guid": "{9c6e5557-c8cb-4cdf-9c09-7e3c1c17649b}",
+        "icon": "🐧",
+        "name": "Linux",
+        "startingDirectory": "~"
+      },
+      {
+        "hidden": true,
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "name": "Windows PowerShell"
+      },
+      {
+        "hidden": true,
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "name": "Command Prompt"
+      },
+      {
+        "hidden": true,
+        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+        "name": "Azure Cloud Shell",
+        "source": "Windows.Terminal.Azure"
+      }
+    ]
+  }
 }
