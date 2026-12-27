@@ -10,9 +10,7 @@
 !/.idea/inspectionProfiles
 /.idea/inspectionProfiles/*
 !/.idea/inspectionProfiles/Project_Default.xml
-*.iws
 *.iml
-*.ipr
 .vscode/
 *.swp
 .user.csv
