@@ -1,10 +1,10 @@
 {
   "update.showReleaseNotes": false,
   "extensions.ignoreRecommendations": true,
+  "chat.disableAIFeatures": true,
   "telemetry.telemetryLevel": "off",
   "window.menuBarVisibility": "toggle",
   "remote.autoForwardPortsSource": "hybrid",
-  "chat.disableAIFeatures": true,
   "workbench.productIconTheme": "icons-carbon",
   "workbench.iconTheme": "gruvbox-material-icon-theme",
   "workbench.colorTheme": "Rosé Pine",
@@ -23,6 +23,10 @@
   "files.trimTrailingWhitespace": true,
   "files.autoSave": "onFocusChange",
   "files.eol": "\n",
+  "files.associations": {
+    "**/konsole/*.profile": "ini",
+    "**/LICENSE": "plaintext"
+  },
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmDelete": false,
   "explorer.confirmPasteNative": false,
@@ -56,6 +60,28 @@
   "vs-kubernetes": {
     "vs-kubernetes.crd-code-completion": "disabled"
   },
+  "html.format.endWithNewline": true,
+  "json.schemas": [
+    {
+      "fileMatch": ["/.markdownlint-cli2.jsonc"],
+      "schema": {
+        "allowTrailingCommas": true
+      }
+    }
+  ],
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://spec.openapis.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://aka.ms/terminal-profiles-schema": true,
+    "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json": true,
+    "https://ui.shadcn.com/schema.json": true
+  },
   "[python][dockerfile][toml][java][gradle-kotlin-dsl]": {
     "editor.tabSize": 4
   },
@@ -73,31 +99,5 @@
   },
   "[toml]": {
     "editor.defaultFormatter": "tamasfe.even-better-toml"
-  },
-  "html.format.endWithNewline": true,
-  "files.associations": {
-    "**/konsole/*.profile": "ini",
-    "**/LICENSE": "plaintext"
-  },
-  "json.schemaDownload.trustedDomains": {
-    "https://schemastore.azurewebsites.net/": true,
-    "https://raw.githubusercontent.com/microsoft/vscode/": true,
-    "https://raw.githubusercontent.com/devcontainers/spec/": true,
-    "https://www.schemastore.org/": true,
-    "https://json.schemastore.org/": true,
-    "https://spec.openapis.org/": true,
-    "https://json-schema.org/": true,
-    "https://developer.microsoft.com/json-schemas/": true,
-    "https://aka.ms/terminal-profiles-schema": true,
-    "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json": true,
-    "https://ui.shadcn.com/schema.json": true
-  },
-  "json.schemas": [
-    {
-      "fileMatch": ["/.markdownlint-cli2.jsonc"],
-      "schema": {
-        "allowTrailingCommas": true
-      }
-    }
-  ]
+  }
 }
