@@ -115,17 +115,19 @@ home_setup() {
       "ANTHROPIC_DEFAULT_HAIKU_MODEL": $m,
       "ANTHROPIC_DEFAULT_OPUS_MODEL": $m,
       "ANTHROPIC_DEFAULT_SONNET_MODEL": $m,
-      "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "80",
       "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
+      "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
       "CLAUDE_CODE_MAX_CONTEXT_TOKENS": $c,
+      "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "8192",
       "CLAUDE_CODE_SUBAGENT_MODEL": $m,
       "ENABLE_TOOL_SEARCH": "true"
     },
     "permissions": {
       "deny": [
-        "CronCreate", "CronDelete", "CronList", "NotebookEdit", "PowerShell",
-        "PushNotification", "RemoteTrigger", "ScheduleWakeup", "SendMessage",
-        "ShareOnboardingGuide", "TeamCreate", "TeamDelete", "WebFetch", "WebSearch"
+        "Agent", "CronCreate", "CronDelete", "CronList", "ListAgents",
+        "NotebookEdit", "PowerShell", "PushNotification", "RemoteTrigger",
+        "ReportFindings", "ScheduleWakeup", "SendMessage", "ShareOnboardingGuide",
+        "Skill", "TeamCreate", "TeamDelete", "WebFetch", "WebSearch", "Workflow"
       ]
     }
   }' > "${HOME}/.claude/settings.json.local"
