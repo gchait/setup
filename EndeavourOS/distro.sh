@@ -123,10 +123,9 @@ home_setup() {
     },
     "permissions": {
       "deny": [
-        "CronCreate", "CronDelete", "CronList", "NotebookEdit", "NotebookRead",
-        "PowerShell", "PushNotification", "RemoteTrigger", "ScheduleWakeup",
-        "SendMessage", "ShareOnboardingGuide", "TeamCreate", "TeamDelete", "WebFetch",
-        "WebSearch"
+        "CronCreate", "CronDelete", "CronList", "NotebookEdit", "PowerShell",
+        "PushNotification", "RemoteTrigger", "ScheduleWakeup", "SendMessage",
+        "ShareOnboardingGuide", "TeamCreate", "TeamDelete", "WebFetch", "WebSearch"
       ]
     }
   }' > "${HOME}/.claude/settings.json.local"
