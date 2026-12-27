@@ -99,14 +99,14 @@ images systemd-boot actually loads.
 
 Claude Code raises a `CLAUDE_CODE_AUTO_COMPACT_WINDOW` below 100k to 100k, so the
 EndeavourOS Ollama agent caps its context with `CLAUDE_CODE_MAX_CONTEXT_TOKENS`, which
-also sets the window of a model ID Claude Code doesn't recognize. Compaction then
-starts at about the window minus the reply reserve (`CLAUDE_CODE_MAX_OUTPUT_TOKENS`,
-at most 20k) minus 3k; `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` doesn't move it.
+also sets the window of a model ID Claude Code doesn't recognize. Compaction then starts
+at about the window minus the reply reserve (`CLAUDE_CODE_MAX_OUTPUT_TOKENS`, at most
+20k) minus 3k; `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` doesn't move it.
 
-| Setting | Why |
-|---|---|
-| `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | A smaller reply reserve leaves room before compaction |
-| `CLAUDE_CODE_DISABLE_TERMINAL_TITLE` | Stops the title requests that evict Ollama's prompt cache |
+| Setting                                                             | Why                                                                     |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `CLAUDE_CODE_MAX_OUTPUT_TOKENS`                                     | A smaller reply reserve leaves room before compaction                   |
+| `CLAUDE_CODE_DISABLE_TERMINAL_TITLE`                                | Stops the title requests that evict Ollama's prompt cache               |
 | Denied `Agent`, `Workflow`, `ListAgents`, `ReportFindings`, `Skill` | Halves the fixed prompt; subagents would each need another full context |
 
 ## Config file key order
