@@ -5,18 +5,18 @@
   },
   "extraKnownMarketplaces": {
     "compound-engineering-plugin": {
+      "autoUpdate": true,
       "source": {
         "source": "github",
         "repo": "EveryInc/compound-engineering-plugin"
-      },
-      "autoUpdate": true
+      }
     },
     "ponytail": {
+      "autoUpdate": true,
       "source": {
         "source": "github",
         "repo": "DietrichGebert/ponytail"
-      },
-      "autoUpdate": true
+      }
     }
   },
   "pluginConfigs": {

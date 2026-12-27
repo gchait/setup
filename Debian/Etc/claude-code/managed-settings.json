@@ -8,11 +8,11 @@
   },
   "extraKnownMarketplaces": {
     "humanizer": {
+      "autoUpdate": true,
       "source": {
         "source": "github",
         "repo": "blader/humanizer"
-      },
-      "autoUpdate": true
+      }
     }
   }
 }

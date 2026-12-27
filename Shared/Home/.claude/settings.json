@@ -1,20 +1,20 @@
 {
+  "spinnerTipsEnabled": false,
+  "promptSuggestionEnabled": false,
+  "cleanupPeriodDays": 3650,
   "model": "opus",
+  "feedbackDrafts": "quiet",
+  "theme": "custom:rose-pine",
+  "fallbackModel": ["sonnet"],
   "env": {
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
     "CLAUDE_CODE_SHELL": "/bin/bash"
   },
   "attribution": {
+    "sessionUrl": false,
     "commit": "",
-    "pr": "",
-    "sessionUrl": false
+    "pr": ""
   },
-  "fallbackModel": ["sonnet"],
-  "cleanupPeriodDays": 3650,
-  "feedbackDrafts": "quiet",
-  "spinnerTipsEnabled": false,
-  "promptSuggestionEnabled": false,
-  "theme": "custom:rose-pine",
   "statusLine": {
     "type": "command",
     "command": "sh ~/.claude/statusline.sh"

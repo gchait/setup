@@ -1,7 +1,7 @@
+background-blur = true
+background-opacity = 0.9
 window-height = 25
 window-width = 100
-background-opacity = 0.9
-background-blur = true
 theme = Kanagawabones
 font-family = Fira Code Retina
 shell-integration-features = ssh-terminfo

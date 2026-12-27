@@ -95,11 +95,12 @@ module-dependent services for the next boot instead of starting them, and rebuil
 initrds with `reinstall-kernels`, which covers every installed kernel and writes the
 images systemd-boot actually loads.
 
-## Settings file key order
+## Config file key order
 
-The VS Code and Windows Terminal `settings.json` files keep `$` schema keys first. VS
-Code groups keys by namespace, with the `[language]` override blocks last. Within a
-group, keys go false, true, numbers ascending, strings, arrays, then objects.
+Where an app doesn't care about key order, keys within a group (a namespace, a JSON
+object or an INI section) go false, true, numbers ascending, strings, arrays, then
+objects. `$` schema keys stay first, and VS Code's `[language]` override blocks stay
+last. Files an app writes itself, such as KDE's, keep the app's own order.
 
 ## VS Code formatters
 
