@@ -3,6 +3,7 @@
   "promptSuggestionEnabled": false,
   "cleanupPeriodDays": 3650,
   "model": "opus",
+  "feedbackDrafts": "quiet",
   "theme": "custom:rose-pine",
   "fallbackModel": ["sonnet"],
   "env": {
