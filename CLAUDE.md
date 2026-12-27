@@ -95,6 +95,11 @@ module-dependent services for the next boot instead of starting them, and rebuil
 initrds with `reinstall-kernels`, which covers every installed kernel and writes the
 images systemd-boot actually loads.
 
+## VS Code settings order
+
+`settings.json` groups keys by namespace, with the `[language]` override blocks last.
+Within a group, keys go false, true, numbers ascending, strings, arrays, then objects.
+
 ## VS Code formatters
 
 Prettier is the default formatter. A language gets its own `editor.defaultFormatter`
