@@ -70,6 +70,19 @@ shortest line.
   just that the URL returns 200: a missing path can still resolve to an empty or wrong
   repo.
 
+## Settled package decisions
+
+Each was checked against the real repos across the supported range. Re-check only the
+package in question, and only on its trigger.
+
+| Decision                                       | Reason                                                                     | Re-check when                    |
+| ---------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------- |
+| No `claude-code` on Fedora                     | Its DNF repo publishes no `.repo` file for `__add_dnf_repo`                | A `.repo` file is published      |
+| No `awscli` or `tokei` on Ubuntu               | Ubuntu 24.04 doesn't package them                                          | 24.04 leaves the supported range |
+| `mongodb-mongosh` on Debian only               | MongoDB's Ubuntu repo lacks it for 26.04; pinning a codename is rejected   | Before adding it to Ubuntu       |
+| HashiCorp, Helm and Kubernetes apt repos       | Ubuntu's own repos have none of `packer`, `terraform`, `helm` or `kubectl` | One of those tools is dropped    |
+| Ubuntu stays Ubuntu, not Debian with backports | Backports had nothing for `APT_PKGS`, and Ubuntu was newer or equal        | Never for freshness alone        |
+
 ## `__add_apt_repo` has no idempotency guard on purpose
 
 It re-fetches and re-writes the GPG keyring on every run. Skipping that when the keyring

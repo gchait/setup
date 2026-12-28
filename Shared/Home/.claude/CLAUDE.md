@@ -365,7 +365,8 @@ burying state in comments.
 - Delegation re-imports the bug — tell a subagent to fix findings, not report them.
 - If tooling genuinely can't run here, say so explicitly rather than silently skipping.
 - Exception: a repo whose owners asked to be left alone — report there instead, record
-  the carve-out in that repo's own CLAUDE.md.
+  the carve-out in that repo's own CLAUDE.md. A fork meant to merge back upstream
+  carries no file upstream lacks, so its carve-out lives in memory instead.
 
 ### Run every configured checker as part of the gate
 
