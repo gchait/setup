@@ -33,9 +33,11 @@ their own margin, so none goes before or after them.
 ## Under WSL
 
 ```shell
-win=$(wslpath -w <file>) && /c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -Command "
+win=$(wslpath -w <file>) &&
+  /c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -Command "
 \$h = Get-Content -Raw -Encoding UTF8 '$win'
-\$h = [regex]::Replace(\$h, '[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\x00-\x7F]', { param(\$m) '&#{0};' -f [char]::ConvertToUtf32(\$m.Value, 0) })
+\$h = [regex]::Replace(\$h, '[\uD800-\uDBFF][\uDC00-\uDFFF]|[^\x00-\x7F]', {
+  param(\$m) '&#{0};' -f [char]::ConvertToUtf32(\$m.Value, 0) })
 \$h | Set-Clipboard -AsHtml"
 ```
 

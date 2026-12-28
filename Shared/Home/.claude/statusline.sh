@@ -38,7 +38,8 @@ while IFS= read -r line; do
   *) ;;
   esac
 done << EOF
-$(git --no-optional-locks -C "${dir}" status --porcelain=v2 --branch 2> /dev/null || true)
+$(git --no-optional-locks -C "${dir}" status --porcelain=v2 --branch \
+  2> /dev/null || true)
 EOF
 [ "${head}" = '(detached)' ] && head="${oid%"${oid#???????}"}"
 
