@@ -5,6 +5,7 @@
   "model": "opus",
   "feedbackDrafts": "quiet",
   "theme": "custom:rose-pine",
+  "tui": "fullscreen",
   "fallbackModel": ["sonnet"],
   "env": {
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
