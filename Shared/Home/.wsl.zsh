@@ -24,7 +24,7 @@ alias pwsh="powershell.exe -NoLogo -NoProfile"
 alias wff="fastfetch.exe -c paleofetch.jsonc"
 
 __scoop_update_expr() {
-  printf '%s' '$env:PATH="C:\Program Files\7-Zip;${env:PATH}"; scoop update -a'
+  printf '%s' '$env:PATH="C:\Program Files\7-Zip;${env:PATH}"; scoop update -a; scoop cleanup -a -k'
 }
 
 __set_wsl_display() {

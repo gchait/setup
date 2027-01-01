@@ -74,6 +74,7 @@ function Install-ScoopPackage
     scoop install git *> ${null}
     scoop bucket add extras *> ${null}
     scoop update -a
+    scoop cleanup -a -k *> ${null}
     scoop install @SCOOP_PKGS
   }
 }
